@@ -272,8 +272,39 @@ export declare function evaluateDotnetProject(projFile: string, cache?: Object, 
  */
 export declare function dotnetArtifactsAssetsFile(projFile: string, cache?: Object, scanRoot?: string): string | undefined;
 /**
+ * The project.assets.json of a project whose Directory.Build.props moves the
+ * restore output with BaseIntermediateOutputPath or
+ * MSBuildProjectExtensionsPath, as in `_temp/obj/$(MSBuildProjectName)/` at the
+ * root of a repository.
+ *
+ * A file inside the scanned directory is always read. Outside it the allowed
+ * paths apply, as for the props files above a scan, and the file must not link
+ * out of its own directory. The caller still has to check that the file names
+ * this project.
+ *
+ * @param {string} projFile Project file
+ * @param {Object} [cache] Per-scan cache
+ * @param {string} [scanRoot] Directory being scanned
+ * @returns {string|undefined} The assets file, or undefined when no props file
+ *          moves the restore output, its path cannot be told, or there is no
+ *          such file
+ */
+export declare function dotnetRedirectedAssetsFile(projFile: string, cache?: Object, scanRoot?: string): string | undefined;
+/**
+ * The restore output of a project that a props file puts somewhere other than
+ * `obj` beside it: the artifacts output layout, or a redirected
+ * BaseIntermediateOutputPath.
+ *
+ * @param {string} projFile Project file
+ * @param {Object} [cache] Per-scan cache
+ * @param {string} [scanRoot] Directory being scanned
+ * @returns {string|undefined} The assets file, or undefined
+ */
+export declare function dotnetMovedAssetsFile(projFile: string, cache?: Object, scanRoot?: string): string | undefined;
+/**
  * The restore output of the projects below a directory that sits outside it, as
- * with the artifacts output layout and a scan of one project folder. dosai
+ * with the artifacts output layout, a redirected BaseIntermediateOutputPath and
+ * a scan of one project folder. dosai
  * looks for restore output only below the directory it analyzes, so these files
  * have to be named to it.
  *
